@@ -1,5 +1,7 @@
 # rigRendering
 
+![preview](examples/example-rendering/img/preview.png)
+
 Backend-agnostic GPU surface / shader / blit trunk for RigKit.
 
 - Opaque handles (`TextureHandle`, `TargetHandle`, `ShaderHandle`)
@@ -8,5 +10,7 @@ Backend-agnostic GPU surface / shader / blit trunk for RigKit.
 - `SurfacePingPong`, `TextureCache`, `BlendCpu` / `BlendPass`
 
 Zero OpenGL or Vulkan includes in this pack.
+
+Teaching example: `examples/example-rendering` (geometry pass into a target, then `blitToScreen`).
 
 [API/docs](https://rigkid.github.io/rigRendering/)

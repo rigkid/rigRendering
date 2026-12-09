@@ -14,9 +14,9 @@ namespace {
 
 // Clip-space x, y then r, g, b per vertex - matches the attribs order below.
 constexpr float kTriangle[] = {
-	0.0f,  0.8f,  1.0f,	 0.42f, 0.21f, // top
-	-0.7f, -0.6f, 0.21f, 0.8f,	0.58f, // bottom left
-	0.7f,  -0.6f, 0.24f, 0.45f, 1.0f,  // bottom right
+	0.0f,	0.72f,	0.95f, 0.45f, 0.35f, // top
+	-0.78f, -0.62f, 0.35f, 0.85f, 0.55f, // bottom left
+	0.78f,	-0.62f, 0.40f, 0.55f, 0.95f, // bottom right
 };
 
 constexpr const char* kVertEs100 = R"(#version 100
@@ -81,9 +81,10 @@ void RenderingApp::setup() {
 	m_pass.shader.attribs = {{"aPos", 2}, {"aColor", 3}};
 	m_pass.verts = kTriangle;
 	m_pass.vertexCount = 3;
-	m_pass.clearRgba[0] = 0.12f;
-	m_pass.clearRgba[1] = 0.14f;
-	m_pass.clearRgba[2] = 0.18f;
+	m_pass.blend = rr::GeometryBlend::Alpha;
+	m_pass.clearRgba[0] = 0.08f;
+	m_pass.clearRgba[1] = 0.09f;
+	m_pass.clearRgba[2] = 0.12f;
 	m_pass.clearRgba[3] = 1.0f;
 }
 
@@ -92,8 +93,9 @@ void RenderingApp::draw() {
 	if (!gpu || !gpu->ready()) {
 		return;
 	}
-	const int w = window().width;
-	const int h = window().height;
+	// Match the GLFW framebuffer (HiDPI screen pixels), not app.json design size.
+	const int w = m_engine->getFramebufferWidth();
+	const int h = m_engine->getFramebufferHeight();
 	if (w <= 0 || h <= 0) {
 		return;
 	}
