@@ -25,6 +25,8 @@ add_library(${PACK_NAME} STATIC
 	src/ParamBuf.h
 	src/ParamBuf.cpp
 	src/ShaderSource.h
+	src/ShaderLibrary.h
+	src/ShaderLibrary.cpp
 	src/IGpuBackend.h
 	src/GpuBackendRegistry.cpp
 	src/SurfacePingPong.h

@@ -21,7 +21,10 @@ bool blendCurrentOver(SurfacePingPong& gpu, TextureHandle overlay, rigkit::ecs::
 					  float opacity, TextureHandle mask = {}, bool invertMask = false,
 					  bool maskFromAlpha = false);
 
-/** @brief Shader bodies for the 18-mode blend pass (shared with compositor adopters). */
+/** @brief Loaded 18-mode blend shader from `data/shaders/rigRendering/blend.frag.glsl`. */
+ShaderSource blendShader();
+
+/** @brief Legacy ES100 / GL330 pointers backed by `blendShader()`. */
 const char* blendFragEs100();
 const char* blendFragGl330();
 

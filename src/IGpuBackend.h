@@ -65,6 +65,21 @@ class IGpuBackend {
 	virtual ShaderHandle compile(const ShaderSource& src) = 0;
 	virtual void destroyShader(ShaderHandle& shader) = 0;
 
+	/**
+	 * @brief Mark cached program(s) for @p name dirty so the next pass recompiles.
+	 * @details Empty @p name invalidates all cached programs. If recompilation fails,
+	 * implementations keep the last-good program alive so live output never flashes black.
+	 */
+	virtual void invalidateShader(const std::string& name) = 0;
+
+	/**
+	 * @brief Last compile or link error recorded for @p name (empty when valid).
+	 */
+	virtual std::string lastShaderError(const std::string& name) const {
+		(void)name;
+		return {};
+	}
+
 	/** @brief Fullscreen pass into @p dest; samples @p pass.src as `uTex` when set. */
 	virtual bool runPass(TargetHandle dest, const PassDesc& pass) = 0;
 
