@@ -96,6 +96,16 @@ rigRendering::rigRendering() : IPack("rigRendering") {}
 
 rigRendering::~rigRendering() {
 	if (auto* eng = getEngine()) {
+		{
+			std::lock_guard<std::mutex> lock(extraPathsMutex());
+			extraPathsByEngine().erase(eng);
+		}
+		rig::rendering::registerShaderLibrary(eng, nullptr);
+	}
+}
+
+void rigRendering::cleanup() {
+	if (auto* eng = getEngine()) {
 		if (auto* settings = eng->getSettingsManager()) {
 			settings->unregisterPreferences("rigRendering.shaders");
 		}

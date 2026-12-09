@@ -39,6 +39,7 @@ class rigRendering : public IPack {
 	~rigRendering() override;
 	bool init() override;
 	void setup() override;
+	void cleanup() override;
 
 	const ShaderPreferences& shaderPreferences() const { return m_shaderPrefs; }
 
