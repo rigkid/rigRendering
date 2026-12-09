@@ -1,0 +1,19 @@
+{
+  "name": "rigRendering",
+  "url": "https://github.com/rigkid/rigRendering.git",
+  "ref": "main",
+  "version": "0.1.0",
+  "author": "Rigkid",
+  "license": "MIT Rigkid Contributors",
+  "description": "Backend-agnostic GPU surface / shader / blit trunk. Leaves: rigGL (now), rigVulkan (later). Zero GL/Vulkan includes.",
+  "dependencies": [
+    {
+      "name": "rigComponent",
+      "url": "https://github.com/rigkid/rigComponent.git",
+      "ref": "main"
+    }
+  ],
+  "include_paths": [
+    "src"
+  ]
+}

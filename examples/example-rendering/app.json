@@ -1,0 +1,12 @@
+{
+  "name": "example-rendering",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "rigRendering example - backend-agnostic geometry pass into a target, then present",
+  "window": { "width": 800, "height": 600, "title": "rigRendering - example-rendering" },
+  "dependencies": [
+    { "name": "rigComponent", "url": "https://github.com/rigkid/rigComponent.git", "ref": "main" },
+    { "name": "rigRendering", "url": "https://github.com/rigkid/rigRendering.git", "ref": "main" },
+    { "name": "rigGL", "url": "https://github.com/rigkid/rigGL.git", "ref": "main" }
+  ]
+}
