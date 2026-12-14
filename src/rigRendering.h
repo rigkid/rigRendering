@@ -4,6 +4,7 @@
 #include "ecs/PropertyReflection.h"
 #include "ShaderLibrary.h"
 
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
@@ -42,6 +43,11 @@ class rigRendering : public IPack {
 	void cleanup() override;
 
 	const ShaderPreferences& shaderPreferences() const { return m_shaderPrefs; }
+	/**
+	 * @brief Update extra shader search paths (`;` or newline separated) and reapply roots.
+	 * @details Useful for CLI flags, tests, or host preference bridges.
+	 */
+	void setExtraSearchPaths(std::string raw);
 
   private:
 	void applyShaderPreferences();
@@ -61,6 +67,13 @@ namespace rendering {
  * @details Empty when no extra roots are configured or `rigRendering` is not registered.
  */
 std::vector<std::string> extraShaderSearchPaths(rigkit::RigKitEngine* engine);
+
+/**
+ * @brief Monotonic revision bumped whenever `rigRendering.shaders` search paths change.
+ * @details Host asset browsers can poll this in `update()` to refresh `rigAssetLib::Catalog`
+ * roots when the user edits `Preferences > Shaders` at runtime.
+ */
+uint64_t shaderSearchPathsEpoch(rigkit::RigKitEngine* engine = nullptr);
 
 } // namespace rendering
 } // namespace rig

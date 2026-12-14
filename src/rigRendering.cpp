@@ -17,13 +17,18 @@ namespace rigkit {
 
 namespace {
 
+struct ExtraPathsEntry {
+	std::vector<std::string> paths;
+	uint64_t epoch = 0;
+};
+
 std::mutex& extraPathsMutex() {
 	static std::mutex m;
 	return m;
 }
 
-std::unordered_map<RigKitEngine*, std::vector<std::string>>& extraPathsByEngine() {
-	static std::unordered_map<RigKitEngine*, std::vector<std::string>> map;
+std::unordered_map<RigKitEngine*, ExtraPathsEntry>& extraPathsByEngine() {
+	static std::unordered_map<RigKitEngine*, ExtraPathsEntry> map;
 	return map;
 }
 
@@ -122,6 +127,11 @@ bool rigRendering::init() {
 	return true;
 }
 
+void rigRendering::setExtraSearchPaths(std::string raw) {
+	m_shaderPrefs.extraSearchPaths = std::move(raw);
+	applyShaderPreferences();
+}
+
 void rigRendering::applyShaderPreferences() {
 	if (!m_shaderLibrary) {
 		return;
@@ -129,7 +139,9 @@ void rigRendering::applyShaderPreferences() {
 	m_appliedExtraPaths = parseSearchPaths(m_shaderPrefs.extraSearchPaths);
 	if (auto* eng = getEngine()) {
 		std::lock_guard<std::mutex> lock(extraPathsMutex());
-		extraPathsByEngine()[eng] = m_appliedExtraPaths;
+		auto& entry = extraPathsByEngine()[eng];
+		entry.paths = m_appliedExtraPaths;
+		++entry.epoch;
 	}
 	// Rebuild ordered search roots: dev env > user extra paths > <exeDir>/data/shaders.
 	m_shaderLibrary->clearSearchRoots();
@@ -172,12 +184,25 @@ std::vector<std::string> extraShaderSearchPaths(rigkit::RigKitEngine* engine) {
 	const auto& map = rigkit::extraPathsByEngine();
 	if (engine) {
 		auto it = map.find(engine);
-		return it != map.end() ? it->second : std::vector<std::string>{};
+		return it != map.end() ? it->second.paths : std::vector<std::string>{};
 	}
 	if (!map.empty()) {
-		return map.begin()->second;
+		return map.begin()->second.paths;
 	}
 	return {};
+}
+
+uint64_t shaderSearchPathsEpoch(rigkit::RigKitEngine* engine) {
+	std::lock_guard<std::mutex> lock(rigkit::extraPathsMutex());
+	const auto& map = rigkit::extraPathsByEngine();
+	if (engine) {
+		auto it = map.find(engine);
+		return it != map.end() ? it->second.epoch : 0;
+	}
+	if (!map.empty()) {
+		return map.begin()->second.epoch;
+	}
+	return 0;
 }
 
 } // namespace rendering
