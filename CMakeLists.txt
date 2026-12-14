@@ -22,6 +22,7 @@ add_library(${PACK_NAME} STATIC
 	src/rigRendering.cpp
 	src/rigRendering.h
 	src/GpuHandles.h
+	src/GpuCaps.h
 	src/ParamBuf.h
 	src/ParamBuf.cpp
 	src/ShaderSource.h

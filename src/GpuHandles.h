@@ -24,14 +24,26 @@ enum class PixelFormat : uint8_t {
 	Yuy2,
 	Nv12,
 	Rgba16f,
-	Rgba32f
+	Rgba32f,
+	Rg16f,	   ///< BRDF LUT / two-channel HDR
+	Depth24,   ///< 24-bit depth texture / renderbuffer
+	Rgba8Srgb ///< sRGB8_ALPHA8 when the backend supports it
 };
 
 /** @brief Sampling filter for textures. */
 enum class TexFilter : uint8_t { Linear = 0, Nearest = 1 };
 
+/** @brief Wrap mode for S/T (and R on cubes). */
+enum class TexWrap : uint8_t { Clamp = 0, Repeat = 1, Mirror = 2 };
+
+/** @brief Texture dimensionality. */
+enum class TexKind : uint8_t { Tex2D = 0, Cube = 1 };
+
 /** @brief Vertical origin for `blitToScreen` / present. */
 enum class TextureYOrigin : uint8_t { BottomLeft = 0, TopLeft = 1 };
+
+/** @brief CPU -> GPU geometry residency hint. */
+enum class GeometryUsage : uint8_t { Static = 0, Dynamic = 1 };
 
 struct TextureHandle {
 	uint64_t id = 0;
