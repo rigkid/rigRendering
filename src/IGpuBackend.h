@@ -180,6 +180,21 @@ class IGpuBackend {
 		(void)target;
 		return true;
 	}
+	/**
+	 * @brief Push the current framebuffer binding and bind @p dest for nested draws.
+	 * @details Saves viewport (and leaf-specific MSAA bind state). Pair with `popTarget`.
+	 * Default returns false (no nested bind). Leaves that own FBOs fulfill this.
+	 */
+	virtual bool pushTarget(TargetHandle dest) {
+		(void)dest;
+		return false;
+	}
+	/**
+	 * @brief Restore the framebuffer binding saved by the matching `pushTarget`.
+	 * @details Empty stack restores the default framebuffer. Does not resolve MSAA;
+	 * callers that need a sampleable color texture call `resolveTarget` explicitly.
+	 */
+	virtual void popTarget() {}
 	virtual void destroyTarget(TargetHandle& target) = 0;
 	virtual TextureHandle targetColor(TargetHandle target) const = 0;
 	/** @brief Sampleable depth texture when the target was created with `sampleableDepth`. */
