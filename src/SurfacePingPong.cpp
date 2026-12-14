@@ -1,7 +1,20 @@
 #include "SurfacePingPong.h"
 
+#include "ShaderLibrary.h"
+
 namespace rig {
 namespace rendering {
+namespace {
+
+ShaderSource loadBlitSource() {
+	if (ShaderLibrary* lib = shaderLibrary()) {
+		return lib->loadPass("rigRendering/blit");
+	}
+	ShaderLibrary local;
+	return local.loadPass("rigRendering/blit");
+}
+
+} // namespace
 
 SurfacePingPong::~SurfacePingPong() {
 	destroy();
@@ -35,8 +48,8 @@ bool SurfacePingPong::createTargets(int w, int h, PixelFormat fmt, TexFilter fil
 		return true;
 	}
 	// Spare pool: swap previous size aside instead of reallocating every resize.
-	if (m_ready && m_spareW == w && m_spareH == h && m_spareFmt == fmt &&
-		m_spareFilter == filter && m_spare[0] && m_spare[1]) {
+	if (m_ready && m_spareW == w && m_spareH == h && m_spareFmt == fmt && m_spareFilter == filter &&
+		m_spare[0] && m_spare[1]) {
 		TargetHandle cur0 = m_target[0];
 		TargetHandle cur1 = m_target[1];
 		const int curW = m_w;
@@ -101,12 +114,11 @@ bool SurfacePingPong::blitIntoSource(TextureHandle src) {
 		return false;
 	}
 	PassDesc pass;
+	pass.shader = loadBlitSource();
+	if (pass.shader.fragEs100.empty() && pass.shader.fragGl330.empty()) {
+		return false;
+	}
 	pass.shader.name = "surface.blit";
-	pass.shader.fragEs100 =
-		"#version 100\nprecision mediump float;\nvarying vec2 vUv;\nuniform sampler2D "
-		"uTex;\nvoid main(){ gl_FragColor = texture2D(uTex, vUv); }\n";
-	pass.shader.fragGl330 = "#version 330 core\nin vec2 vUv;\nuniform sampler2D uTex;\nout vec4 "
-							"FragColor;\nvoid main(){ FragColor = texture(uTex, vUv); }\n";
 	pass.src = src;
 	return m_backend->runPass(m_target[m_src], pass);
 }
