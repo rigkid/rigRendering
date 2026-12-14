@@ -49,6 +49,12 @@ class IGpuBackend {
 
 	virtual bool ready() const = 0;
 
+	/**
+	 * @brief True when the active backend supports RGBA32F render targets plus
+	 * vertex-shader texture fetch (at least 2 samplers) for GPU ping-pong sim.
+	 */
+	virtual bool supportsFloatTargets() const { return false; }
+
 	virtual TextureHandle createTexture(int w, int h, PixelFormat fmt,
 										TexFilter filter = TexFilter::Linear) = 0;
 	virtual bool uploadTexture(TextureHandle tex, const void* data, int w, int h, PixelFormat fmt,
@@ -57,7 +63,8 @@ class IGpuBackend {
 								   int rw, int rh, PixelFormat fmt) = 0;
 	virtual void destroyTexture(TextureHandle& tex) = 0;
 
-	virtual TargetHandle createTarget(int w, int h) = 0;
+	virtual TargetHandle createTarget(int w, int h, PixelFormat fmt = PixelFormat::Rgba8,
+									  TexFilter filter = TexFilter::Linear) = 0;
 	virtual bool resizeTarget(TargetHandle target, int w, int h) = 0;
 	virtual void destroyTarget(TargetHandle& target) = 0;
 	virtual TextureHandle targetColor(TargetHandle target) const = 0;

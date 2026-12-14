@@ -131,12 +131,15 @@ std::string buildPrelude(ShaderStage stage, ShaderDialect dialect, ShaderPrelude
 			out = "#version 100\n"
 				  "#define RIG_GLES 1\n"
 				  "#define RIG_IN attribute\n"
-				  "#define RIG_OUT varying\n";
+				  "#define RIG_OUT varying\n"
+				  "#define rigSample(tex, uv) texture2D((tex), (uv))\n";
 		} else {
 			out = "#version 330 core\n"
 				  "#define RIG_GLES 0\n"
 				  "#define RIG_IN in\n"
-				  "#define RIG_OUT out\n";
+				  "#define RIG_OUT out\n"
+				  "#define texture2D texture\n"
+				  "#define rigSample(tex, uv) texture((tex), (uv))\n";
 		}
 	} else {
 		if (es) {

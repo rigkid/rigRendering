@@ -27,27 +27,34 @@ void SurfacePingPong::destroy() {
 	m_src = 0;
 }
 
-bool SurfacePingPong::createTargets(int w, int h) {
+bool SurfacePingPong::createTargets(int w, int h, PixelFormat fmt, TexFilter filter) {
 	if (!m_backend || w <= 0 || h <= 0) {
 		return false;
 	}
-	if (m_ready && m_w == w && m_h == h) {
+	if (m_ready && m_w == w && m_h == h && m_fmt == fmt && m_filter == filter) {
 		return true;
 	}
 	// Spare pool: swap previous size aside instead of reallocating every resize.
-	if (m_ready && m_spareW == w && m_spareH == h && m_spare[0] && m_spare[1]) {
+	if (m_ready && m_spareW == w && m_spareH == h && m_spareFmt == fmt &&
+		m_spareFilter == filter && m_spare[0] && m_spare[1]) {
 		TargetHandle cur0 = m_target[0];
 		TargetHandle cur1 = m_target[1];
 		const int curW = m_w;
 		const int curH = m_h;
+		const PixelFormat curFmt = m_fmt;
+		const TexFilter curFilter = m_filter;
 		m_target[0] = m_spare[0];
 		m_target[1] = m_spare[1];
 		m_spare[0] = cur0;
 		m_spare[1] = cur1;
 		m_spareW = curW;
 		m_spareH = curH;
+		m_spareFmt = curFmt;
+		m_spareFilter = curFilter;
 		m_w = w;
 		m_h = h;
+		m_fmt = fmt;
+		m_filter = filter;
 		m_src = 0;
 		return true;
 	}
@@ -58,30 +65,35 @@ bool SurfacePingPong::createTargets(int w, int h) {
 		m_spare[1] = m_target[1];
 		m_spareW = m_w;
 		m_spareH = m_h;
+		m_spareFmt = m_fmt;
+		m_spareFilter = m_filter;
 		m_target[0] = m_target[1] = {};
 	}
-	m_target[0] = m_backend->createTarget(w, h);
-	m_target[1] = m_backend->createTarget(w, h);
+	m_target[0] = m_backend->createTarget(w, h, fmt, filter);
+	m_target[1] = m_backend->createTarget(w, h, fmt, filter);
 	if (!m_target[0] || !m_target[1]) {
 		m_backend->destroyTarget(m_target[0]);
 		m_backend->destroyTarget(m_target[1]);
+		m_ready = false;
 		return false;
 	}
 	m_w = w;
 	m_h = h;
+	m_fmt = fmt;
+	m_filter = filter;
 	m_src = 0;
 	m_ready = true;
 	return true;
 }
 
-bool SurfacePingPong::ensure(int w, int h) {
+bool SurfacePingPong::ensure(int w, int h, PixelFormat fmt, TexFilter filter) {
 	if (!m_backend) {
 		m_backend = gpuBackend();
 	}
 	if (!m_backend || !m_backend->ready()) {
 		return false;
 	}
-	return createTargets(w, h);
+	return createTargets(w, h, fmt, filter);
 }
 
 bool SurfacePingPong::blitIntoSource(TextureHandle src) {
@@ -104,14 +116,17 @@ bool SurfacePingPong::uploadRgba(const uint8_t* rgba, int w, int h) {
 }
 
 bool SurfacePingPong::upload(const void* data, int w, int h, PixelFormat fmt) {
-	if (!ensure(w, h) || !data) {
+	const TexFilter filter = (fmt == PixelFormat::Rgba32f || fmt == PixelFormat::Rgba16f)
+								 ? TexFilter::Nearest
+								 : m_filter;
+	if (!ensure(w, h, fmt, filter) || !data) {
 		return false;
 	}
-	TextureHandle stage = m_backend->createTexture(w, h, fmt, TexFilter::Linear);
+	TextureHandle stage = m_backend->createTexture(w, h, fmt, filter);
 	if (!stage) {
 		return false;
 	}
-	if (!m_backend->uploadTexture(stage, data, w, h, fmt, TexFilter::Linear)) {
+	if (!m_backend->uploadTexture(stage, data, w, h, fmt, filter)) {
 		m_backend->destroyTexture(stage);
 		return false;
 	}

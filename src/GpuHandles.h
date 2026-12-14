@@ -13,8 +13,19 @@
 namespace rig {
 namespace rendering {
 
-/** @brief Pixel layout for create / upload. */
-enum class PixelFormat : uint8_t { Rgba8 = 0, Bgra8, Rgb8, Bgr8, Gray8, Depth16, Yuy2, Nv12 };
+/** @brief Pixel layout for create / upload / render targets. */
+enum class PixelFormat : uint8_t {
+	Rgba8 = 0,
+	Bgra8,
+	Rgb8,
+	Bgr8,
+	Gray8,
+	Depth16,
+	Yuy2,
+	Nv12,
+	Rgba16f,
+	Rgba32f
+};
 
 /** @brief Sampling filter for textures. */
 enum class TexFilter : uint8_t { Linear = 0, Nearest = 1 };

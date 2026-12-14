@@ -32,10 +32,13 @@ class SurfacePingPong {
 	void setBackend(IGpuBackend* backend) { m_backend = backend; }
 	IGpuBackend* backend() const { return m_backend; }
 
-	bool ensure(int w, int h);
+	bool ensure(int w, int h, PixelFormat fmt = PixelFormat::Rgba8,
+				TexFilter filter = TexFilter::Linear);
 	bool valid() const { return m_ready && m_w > 0 && m_h > 0; }
 	int width() const { return m_w; }
 	int height() const { return m_h; }
+	PixelFormat format() const { return m_fmt; }
+	TexFilter filter() const { return m_filter; }
 
 	bool uploadRgba(const uint8_t* rgba, int w, int h);
 	bool upload(const void* data, int w, int h, PixelFormat fmt);
@@ -71,18 +74,22 @@ class SurfacePingPong {
 	void destroy();
 
   private:
-	bool createTargets(int w, int h);
+	bool createTargets(int w, int h, PixelFormat fmt, TexFilter filter);
 	bool blitIntoSource(TextureHandle src);
 
 	IGpuBackend* m_backend = nullptr;
 	bool m_ready = false;
 	int m_w = 0;
 	int m_h = 0;
+	PixelFormat m_fmt = PixelFormat::Rgba8;
+	TexFilter m_filter = TexFilter::Linear;
 	TargetHandle m_target[2]{};
 	int m_src = 0;
 	TargetHandle m_spare[2]{};
 	int m_spareW = 0;
 	int m_spareH = 0;
+	PixelFormat m_spareFmt = PixelFormat::Rgba8;
+	TexFilter m_spareFilter = TexFilter::Linear;
 };
 
 } // namespace rendering
