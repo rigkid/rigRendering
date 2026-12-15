@@ -121,6 +121,8 @@ class ShaderLibrary {
 	struct CachedPass {
 		ShaderSource source;
 		std::vector<TrackedFile> deps;
+		std::vector<uint32_t> spirvVertOwned;
+		std::vector<uint32_t> spirvFragOwned;
 	};
 	struct CachedRaw {
 		std::string text;

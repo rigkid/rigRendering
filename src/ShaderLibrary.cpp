@@ -470,8 +470,53 @@ ShaderSource ShaderLibrary::loadPass(const std::string& id, const ShaderLoadOpti
 		return entry.source;
 	}
 
+	auto loadSpv = [&](const std::string& rel, std::vector<uint32_t>& owned, const uint32_t*& ptr,
+					   size_t& words) {
+		const std::string resolved = findFile(rel);
+		if (resolved.empty()) {
+			return;
+		}
+		std::ifstream in(pathFromUtf8(resolved), std::ios::binary);
+		if (!in) {
+			return;
+		}
+		in.seekg(0, std::ios::end);
+		const std::streamoff bytes = in.tellg();
+		in.seekg(0, std::ios::beg);
+		if (bytes <= 0 || (bytes % 4) != 0) {
+			spdlog::warn("[rigRendering] ShaderLibrary: bad SPIR-V size for {}", resolved);
+			return;
+		}
+		owned.resize(static_cast<size_t>(bytes) / 4);
+		in.read(reinterpret_cast<char*>(owned.data()), bytes);
+		if (!in) {
+			owned.clear();
+			return;
+		}
+		ptr = owned.data();
+		words = owned.size();
+		TrackedFile dep;
+		dep.path = resolved;
+		dep.existed = true;
+		entry.deps.push_back(dep);
+	};
+	loadSpv(id + ".vert.spv", entry.spirvVertOwned, entry.source.spirvVert,
+			entry.source.spirvVertWords);
+	loadSpv(id + ".frag.spv", entry.spirvFragOwned, entry.source.spirvFrag,
+			entry.source.spirvFragWords);
+
 	m_passCache[key] = entry;
-	return entry.source;
+	// Re-bind pointers after map insert (vector may reallocate on move into map).
+	CachedPass& stored = m_passCache[key];
+	if (!stored.spirvVertOwned.empty()) {
+		stored.source.spirvVert = stored.spirvVertOwned.data();
+		stored.source.spirvVertWords = stored.spirvVertOwned.size();
+	}
+	if (!stored.spirvFragOwned.empty()) {
+		stored.source.spirvFrag = stored.spirvFragOwned.data();
+		stored.source.spirvFragWords = stored.spirvFragOwned.size();
+	}
+	return stored.source;
 }
 
 std::string ShaderLibrary::loadRawFile(const std::string& relPath, bool expandIncludes) {

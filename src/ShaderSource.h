@@ -2,7 +2,7 @@
 
 /**
  * @file
- * @brief Dual-GLSL shader source with reserved SPIR-V slots for future rigVulkan.
+ * @brief Dual-GLSL shader source with SPIR-V word spans for rigVulkan.
  */
 
 #include <cstddef>
@@ -21,8 +21,9 @@ struct VertexAttrib {
 
 /**
  * @brief Shader program source for compile/cache on the active backend.
- * @details Leaves pick ES100 or GL330. `spirvVert` / `spirvFrag` stay empty until
- * a Vulkan leaf ships; do not invent a no-op Vulkan stub.
+ * @details Leaves pick ES100 or GL330. When sibling `.vert.spv` / `.frag.spv` files
+ * exist (offline `glslangValidator -V` via `cmake/RigKitSpirv.cmake`), `ShaderLibrary`
+ * fills `spirvVert` / `spirvFrag` word spans for **rigVulkan**.
  */
 struct ShaderSource {
 	std::string name;
