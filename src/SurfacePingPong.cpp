@@ -2,7 +2,7 @@
 
 #include "ShaderLibrary.h"
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 namespace {
 
@@ -362,4 +362,4 @@ bool SurfacePingPong::resizeResident(int dstW, int dstH) {
 }
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

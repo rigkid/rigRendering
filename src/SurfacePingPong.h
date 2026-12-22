@@ -17,7 +17,7 @@
 #include <string>
 #include <vector>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 class SurfacePingPong {
@@ -93,4 +93,4 @@ class SurfacePingPong {
 };
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

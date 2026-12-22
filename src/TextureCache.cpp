@@ -1,6 +1,6 @@
 #include "TextureCache.h"
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 TextureCache::~TextureCache() {
@@ -125,4 +125,4 @@ void TextureCache::markOverlayCurrent(uint32_t entityId, int version, int w, int
 }
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

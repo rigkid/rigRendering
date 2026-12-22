@@ -5,7 +5,7 @@
 #include <mutex>
 #include <unordered_map>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 namespace {
 
@@ -54,4 +54,4 @@ IGpuBackend* gpuBackend() {
 }
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

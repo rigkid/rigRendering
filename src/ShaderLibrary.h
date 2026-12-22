@@ -21,7 +21,7 @@ namespace rigkit {
 class RigKitEngine;
 }
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 class IGpuBackend;
@@ -150,4 +150,4 @@ ShaderLibrary* shaderLibrary(rigkit::RigKitEngine* engine);
 ShaderLibrary* shaderLibrary();
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

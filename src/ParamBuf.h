@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 enum class ParamKind : uint8_t {
@@ -72,4 +72,4 @@ class ParamBuf {
 };
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

@@ -20,7 +20,7 @@ class MEcs;
 class RigKitEngine;
 } // namespace rigkit
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 class ViewPassRegistry;
@@ -77,4 +77,4 @@ void registerViewTargetManager(rigkit::RigKitEngine* engine, ViewTargetManager* 
 ViewTargetManager* viewTargetManager(rigkit::RigKitEngine* engine = nullptr);
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 namespace {
 
@@ -259,4 +259,4 @@ void blendLayerCpu(std::vector<uint8_t>& dst, int w, int h, const uint8_t* src, 
 }
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

@@ -16,7 +16,7 @@
 #include <thread>
 #include <vector>
 
-namespace rr = rig::rendering;
+namespace rr = rigkit::rendering;
 namespace fs = std::filesystem;
 
 namespace {

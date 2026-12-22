@@ -20,9 +20,9 @@ class RenderingApp : public rigkit::IApp {
   private:
 	bool runSmoke();
 
-	rig::rendering::ShaderLoadOptions m_shaderOpts;
-	rig::rendering::GeometryPassDesc m_pass;
-	rig::rendering::TargetHandle m_target{};
+	rigkit::rendering::ShaderLoadOptions m_shaderOpts;
+	rigkit::rendering::GeometryPassDesc m_pass;
+	rigkit::rendering::TargetHandle m_target{};
 	int m_targetW = 0;
 	int m_targetH = 0;
 	float m_time = 0.f;

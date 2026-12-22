@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 namespace {
@@ -212,4 +212,4 @@ ViewTextureRegistry* viewTextureRegistry(rigkit::RigKitEngine* engine) {
 }
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

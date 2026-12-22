@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 /** @brief One interleaved vertex attribute bound by name. */
@@ -46,4 +46,4 @@ enum class GeometryBlend : uint8_t {
 };
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

@@ -14,7 +14,7 @@
 
 namespace fs = std::filesystem;
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 namespace {
 
@@ -249,9 +249,9 @@ ShaderLibrary::ShaderLibrary() {
 	for (const std::string& dir : splitEnvPaths(devRoots)) {
 		addSearchRoot(dir, false);
 	}
-	const std::string dataDir = AppPaths::getDataDir();
+	const std::string dataDir = appPaths::getDataDir();
 	if (!dataDir.empty()) {
-		addSearchRoot(AppPaths::joinPath(dataDir, "shaders"), false);
+		addSearchRoot(appPaths::joinPath(dataDir, "shaders"), false);
 	}
 }
 
@@ -648,4 +648,4 @@ ShaderLibrary* shaderLibrary() {
 }
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

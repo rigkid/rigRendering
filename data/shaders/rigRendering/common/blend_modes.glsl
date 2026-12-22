@@ -1,4 +1,4 @@
-// Shared 18-mode SVG / CSS Compositing-1 blend math (matches rig::rendering::BlendCpu).
+// Shared 18-mode SVG / CSS Compositing-1 blend math (matches rigkit::rendering::BlendCpu).
 float rigLuma(vec3 c) {
 	return dot(c, vec3(0.299, 0.587, 0.114));
 }

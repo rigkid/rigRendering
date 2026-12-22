@@ -10,7 +10,7 @@
 #include "IGpuBackend.h"
 #include "SurfacePingPong.h"
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 /**
@@ -29,4 +29,4 @@ const char* blendFragEs100();
 const char* blendFragGl330();
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

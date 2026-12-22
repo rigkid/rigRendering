@@ -10,7 +10,7 @@
 
 #include <cstdint>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 /** @brief Pixel layout for create / upload / render targets. */
@@ -78,4 +78,4 @@ struct GeometryHandle {
 };
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

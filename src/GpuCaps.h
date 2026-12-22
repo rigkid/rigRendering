@@ -9,7 +9,7 @@
 
 #include <cstdint>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 /**
@@ -44,4 +44,4 @@ struct GpuCaps {
 };
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

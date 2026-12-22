@@ -26,7 +26,7 @@ namespace rigkit {
 class RigKitEngine;
 }
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 /** @brief Live texture metadata published under an ECS entity id. */
@@ -138,4 +138,4 @@ void registerViewTextureRegistry(rigkit::RigKitEngine* engine, ViewTextureRegist
 ViewTextureRegistry* viewTextureRegistry(rigkit::RigKitEngine* engine = nullptr);
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

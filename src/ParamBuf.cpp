@@ -2,7 +2,7 @@
 
 #include <cstring>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 void ParamBuf::clear() {
@@ -99,4 +99,4 @@ void ParamBuf::setTexture(const char* name, TextureHandle tex, int slot) {
 }
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

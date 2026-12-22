@@ -23,18 +23,18 @@ class MEcs;
 class RigKitEngine;
 } // namespace rigkit
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 class IGpuBackend;
 
 /** @brief Conventional pass order bands (lower runs first). */
-namespace ViewPassOrder {
+namespace viewPassOrder {
 constexpr int kOpaque3D = 100;		///< 3D meshes, skybox, shadows (`rigRender3D`)
 constexpr int kTransparent3D = 200; ///< Particles, billboards, volumetric (`rigParticles`)
 constexpr int kScene2D = 300;		///< 2D shapes, canvas, vector scenes (`rigSystems`)
 constexpr int kOverlay = 400;		///< Guides, markers, debug overlays
-} // namespace ViewPassOrder
+} // namespace viewPassOrder
 
 /** @brief Per-target render parameters passed to each registered `ViewPassFn`. */
 struct ViewRenderContext {
@@ -55,7 +55,7 @@ using ViewPassFn =
 
 struct ViewPassEntry {
 	std::string name;
-	int order = ViewPassOrder::kOpaque3D;
+	int order = viewPassOrder::kOpaque3D;
 	ViewPassFn fn;
 };
 
@@ -79,4 +79,4 @@ void registerViewPassRegistry(rigkit::RigKitEngine* engine, ViewPassRegistry* re
 ViewPassRegistry* viewPassRegistry(rigkit::RigKitEngine* engine = nullptr);
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

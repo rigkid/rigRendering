@@ -14,7 +14,7 @@
 #include <unordered_map>
 #include <unordered_set>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 namespace {
@@ -300,4 +300,4 @@ ViewTargetManager* viewTargetManager(rigkit::RigKitEngine* engine) {
 }
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

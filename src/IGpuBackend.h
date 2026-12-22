@@ -19,7 +19,7 @@ namespace rigkit {
 class RigKitEngine;
 }
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 struct PassDesc {
@@ -295,4 +295,4 @@ IGpuBackend* gpuBackend(rigkit::RigKitEngine* engine);
 IGpuBackend* gpuBackend();
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

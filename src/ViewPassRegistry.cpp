@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <unordered_map>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 namespace {
@@ -88,4 +88,4 @@ ViewPassRegistry* viewPassRegistry(rigkit::RigKitEngine* engine) {
 }
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

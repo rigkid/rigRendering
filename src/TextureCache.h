@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <unordered_map>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 class TextureCache {
@@ -58,4 +58,4 @@ class TextureCache {
 };
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 /** @brief Blend one premultiplied-style source-over pixel into @p dst. */
@@ -28,4 +28,4 @@ void blendLayerCpu(std::vector<uint8_t>& dst, int w, int h, const uint8_t* src, 
 float sampleMaskLumaOrAlpha(const uint8_t* rgba, int w, int h, int x, int y, bool fromAlpha);
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

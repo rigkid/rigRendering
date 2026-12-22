@@ -104,7 +104,7 @@ rigRendering::rigRendering() : IPack("rigRendering") {}
 rigRendering::~rigRendering() {
 	if (auto* eng = getEngine()) {
 		if (m_viewTargetMgr) {
-			m_viewTargetMgr->releaseAll(rig::rendering::gpuBackend(eng));
+			m_viewTargetMgr->releaseAll(rigkit::rendering::gpuBackend(eng));
 		}
 		if (m_viewTextures) {
 			m_viewTextures->clear();
@@ -112,21 +112,21 @@ rigRendering::~rigRendering() {
 		if (m_viewPasses) {
 			m_viewPasses->clear();
 		}
-		rig::rendering::registerViewTargetManager(eng, nullptr);
-		rig::rendering::registerViewPassRegistry(eng, nullptr);
-		rig::rendering::registerViewTextureRegistry(eng, nullptr);
+		rigkit::rendering::registerViewTargetManager(eng, nullptr);
+		rigkit::rendering::registerViewPassRegistry(eng, nullptr);
+		rigkit::rendering::registerViewTextureRegistry(eng, nullptr);
 		{
 			std::lock_guard<std::mutex> lock(extraPathsMutex());
 			extraPathsByEngine().erase(eng);
 		}
-		rig::rendering::registerShaderLibrary(eng, nullptr);
+		rigkit::rendering::registerShaderLibrary(eng, nullptr);
 	}
 }
 
 void rigRendering::cleanup() {
 	if (auto* eng = getEngine()) {
 		if (m_viewTargetMgr) {
-			m_viewTargetMgr->releaseAll(rig::rendering::gpuBackend(eng));
+			m_viewTargetMgr->releaseAll(rigkit::rendering::gpuBackend(eng));
 		}
 		if (m_viewTextures) {
 			m_viewTextures->clear();
@@ -134,9 +134,9 @@ void rigRendering::cleanup() {
 		if (m_viewPasses) {
 			m_viewPasses->clear();
 		}
-		rig::rendering::registerViewTargetManager(eng, nullptr);
-		rig::rendering::registerViewPassRegistry(eng, nullptr);
-		rig::rendering::registerViewTextureRegistry(eng, nullptr);
+		rigkit::rendering::registerViewTargetManager(eng, nullptr);
+		rigkit::rendering::registerViewPassRegistry(eng, nullptr);
+		rigkit::rendering::registerViewTextureRegistry(eng, nullptr);
 		if (auto* settings = eng->getSettingsManager()) {
 			settings->unregisterPreferences("rigRendering.shaders");
 		}
@@ -144,7 +144,7 @@ void rigRendering::cleanup() {
 			std::lock_guard<std::mutex> lock(extraPathsMutex());
 			extraPathsByEngine().erase(eng);
 		}
-		rig::rendering::registerShaderLibrary(eng, nullptr);
+		rigkit::rendering::registerShaderLibrary(eng, nullptr);
 	}
 }
 
@@ -177,9 +177,9 @@ void rigRendering::applyShaderPreferences() {
 	for (const std::string& dir : m_appliedExtraPaths) {
 		m_shaderLibrary->addSearchRoot(dir, false);
 	}
-	const std::string dataDir = AppPaths::getDataDir();
+	const std::string dataDir = appPaths::getDataDir();
 	if (!dataDir.empty()) {
-		m_shaderLibrary->addSearchRoot(AppPaths::joinPath(dataDir, "shaders"), false);
+		m_shaderLibrary->addSearchRoot(appPaths::joinPath(dataDir, "shaders"), false);
 	}
 }
 
@@ -189,21 +189,21 @@ void rigRendering::setup() {
 		return;
 	}
 	if (!m_shaderLibrary) {
-		m_shaderLibrary = std::make_unique<rig::rendering::ShaderLibrary>();
+		m_shaderLibrary = std::make_unique<rigkit::rendering::ShaderLibrary>();
 	}
 	if (!m_viewTextures) {
-		m_viewTextures = std::make_unique<rig::rendering::ViewTextureRegistry>();
+		m_viewTextures = std::make_unique<rigkit::rendering::ViewTextureRegistry>();
 	}
 	if (!m_viewPasses) {
-		m_viewPasses = std::make_unique<rig::rendering::ViewPassRegistry>();
+		m_viewPasses = std::make_unique<rigkit::rendering::ViewPassRegistry>();
 	}
 	if (!m_viewTargetMgr) {
-		m_viewTargetMgr = std::make_unique<rig::rendering::ViewTargetManager>();
+		m_viewTargetMgr = std::make_unique<rigkit::rendering::ViewTargetManager>();
 	}
-	rig::rendering::registerShaderLibrary(eng, m_shaderLibrary.get());
-	rig::rendering::registerViewTextureRegistry(eng, m_viewTextures.get());
-	rig::rendering::registerViewPassRegistry(eng, m_viewPasses.get());
-	rig::rendering::registerViewTargetManager(eng, m_viewTargetMgr.get());
+	rigkit::rendering::registerShaderLibrary(eng, m_shaderLibrary.get());
+	rigkit::rendering::registerViewTextureRegistry(eng, m_viewTextures.get());
+	rigkit::rendering::registerViewPassRegistry(eng, m_viewPasses.get());
+	rigkit::rendering::registerViewTargetManager(eng, m_viewTargetMgr.get());
 	if (auto* ecs = eng->getECSManager()) {
 		ecs->registerSystem("SViewTargetPresent", SystemPhase::Draw, [this, eng](MEcs& e) {
 			if (m_viewTargetMgr && m_viewTextures && m_viewPasses) {
@@ -222,7 +222,7 @@ void rigRendering::setup() {
 
 } // namespace rigkit
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 std::vector<std::string> extraShaderSearchPaths(rigkit::RigKitEngine* engine) {
@@ -252,7 +252,7 @@ uint64_t shaderSearchPathsEpoch(rigkit::RigKitEngine* engine) {
 }
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit
 
 namespace {
 struct rigRenderingRegistrar {

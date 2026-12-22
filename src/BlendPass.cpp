@@ -2,7 +2,7 @@
 
 #include "ShaderLibrary.h"
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 namespace {
 
@@ -51,4 +51,4 @@ bool blendCurrentOver(SurfacePingPong& gpu, TextureHandle overlay, rigkit::ecs::
 }
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit

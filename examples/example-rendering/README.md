@@ -5,7 +5,7 @@ Teaching example for **rigRendering**: a spinning triangle drawn through the bac
 What it shows:
 
 1. Register **rigRendering** plus one leaf (**rigGL**) in `setup()`.
-2. Fetch the active backend with `rig::rendering::gpuBackend(engine)`.
+2. Fetch the active backend with `rigkit::rendering::gpuBackend(engine)`.
 3. Run `runGeometryPass` into an offscreen target, then present it with `blitToScreen`.
 
 The shader ships both GLSL ES 1.00 (Pi / GLES2) and GLSL 3.30 (desktop GL) sources; the backend picks one.

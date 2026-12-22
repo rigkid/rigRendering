@@ -55,17 +55,17 @@ class rigRendering : public IPack {
   private:
 	void applyShaderPreferences();
 
-	std::unique_ptr<rig::rendering::ShaderLibrary> m_shaderLibrary;
-	std::unique_ptr<rig::rendering::ViewTextureRegistry> m_viewTextures;
-	std::unique_ptr<rig::rendering::ViewPassRegistry> m_viewPasses;
-	std::unique_ptr<rig::rendering::ViewTargetManager> m_viewTargetMgr;
+	std::unique_ptr<rigkit::rendering::ShaderLibrary> m_shaderLibrary;
+	std::unique_ptr<rigkit::rendering::ViewTextureRegistry> m_viewTextures;
+	std::unique_ptr<rigkit::rendering::ViewPassRegistry> m_viewPasses;
+	std::unique_ptr<rigkit::rendering::ViewTargetManager> m_viewTargetMgr;
 	ShaderPreferences m_shaderPrefs;
 	std::vector<std::string> m_appliedExtraPaths;
 };
 
 } // namespace rigkit
 
-namespace rig {
+namespace rigkit {
 namespace rendering {
 
 /**
@@ -82,4 +82,4 @@ std::vector<std::string> extraShaderSearchPaths(rigkit::RigKitEngine* engine);
 uint64_t shaderSearchPathsEpoch(rigkit::RigKitEngine* engine = nullptr);
 
 } // namespace rendering
-} // namespace rig
+} // namespace rigkit
