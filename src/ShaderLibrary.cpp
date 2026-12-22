@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <spdlog/spdlog.h>
 #include <sstream>
 
@@ -504,6 +505,20 @@ ShaderSource ShaderLibrary::loadPass(const std::string& id, const ShaderLoadOpti
 			entry.source.spirvVertWords);
 	loadSpv(id + ".frag.spv", entry.spirvFragOwned, entry.source.spirvFrag,
 			entry.source.spirvFragWords);
+	if (entry.source.spirvVert && entry.source.spirvFrag) {
+		const std::string manifest = findFile(id + ".vk.json");
+		if (!manifest.empty()) {
+			std::ifstream in(pathFromUtf8(manifest), std::ios::binary);
+			if (in) {
+				entry.source.vkLayout.assign(std::istreambuf_iterator<char>(in),
+											 std::istreambuf_iterator<char>());
+				TrackedFile dep;
+				dep.path = manifest;
+				dep.existed = true;
+				entry.deps.push_back(dep);
+			}
+		}
+	}
 
 	m_passCache[key] = entry;
 	// Re-bind pointers after map insert (vector may reallocate on move into map).

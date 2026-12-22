@@ -35,10 +35,17 @@ struct ShaderSource {
 	size_t spirvVertWords = 0;
 	const uint32_t* spirvFrag = nullptr;
 	size_t spirvFragWords = 0;
+	/**
+	 * @brief Contents of the sibling `<id>.vk.json` layout manifest (`tools/rigshaderc.py`).
+	 * @details Names the std140 uniform block members, sampler bindings and attribute
+	 * locations of the baked SPIR-V so a Vulkan leaf can fill uniforms from a `ParamBuf` by
+	 * name. Empty for GL and for SPIR-V that was not baked from portable GLSL.
+	 */
+	std::string vkLayout;
 	std::vector<VertexAttrib> attribs;
 };
 
-enum class GeometryMode : uint8_t { Triangles = 0, TriangleStrip = 1 };
+enum class GeometryMode : uint8_t { Triangles = 0, TriangleStrip = 1, Points = 2 };
 
 enum class GeometryBlend : uint8_t {
 	Alpha = 0,	 ///< Straight source-over

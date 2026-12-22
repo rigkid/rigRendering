@@ -256,13 +256,16 @@ class IGpuBackend {
 	/**
 	 * @brief Bind @p dest, clear, run @p draw, leave result in place.
 	 * @details Escape hatch for Slug / text that paints into the current framebuffer.
+	 * The callback issues immediate-mode GL calls, so only the GL leaf can run it; a leaf
+	 * with no GL context (rigVulkan) fails with a message in `lastShaderError("")`.
 	 */
 	virtual bool runExternalPass(TargetHandle dest, const float clearRgba[4],
 								 const std::function<bool()>& draw) = 0;
 
 	/**
 	 * @brief Fullscreen present of @p tex to the default framebuffer.
-	 * @details Used by CPU rasterizers (`rigBlend2D`) and FBO producers.
+	 * @details Used by CPU rasterizers (`rigBlend2D`) and FBO producers. Targets rendered by a
+	 * pass keep GL clip math and are `BottomLeft` on every leaf; CPU uploads are `TopLeft`.
 	 */
 	virtual bool blitToScreen(TextureHandle tex, TextureYOrigin yOrigin) = 0;
 
@@ -272,13 +275,16 @@ class IGpuBackend {
 
 	/**
 	 * @brief Native texture id for ImGui / present only.
-	 * @details GL: GLuint. Vulkan: leaves define their own present path later.
+	 * @details GL: GLuint. Vulkan has no integer texture names, so rigVulkan returns 0; present
+	 * with `blitToScreen` instead.
 	 */
 	virtual unsigned nativeTextureId(TextureHandle tex) const = 0;
 
 	/**
 	 * @brief Legacy callback pass for filters not yet on ParamBuf.
-	 * @details Temporary bridge while pixel FX migrate. Prefer `runPass(PassDesc)`.
+	 * @details Temporary bridge while pixel FX migrate. Prefer `runPass(PassDesc)`. The
+	 * callback receives a GL program name, so only the GL leaf can run it; rigVulkan fails with
+	 * a message in `lastShaderError("")`.
 	 */
 	virtual bool runLegacyPass(TargetHandle dest, const ShaderSource& shader, TextureHandle src,
 							   TextureHandle overlay, TextureHandle mask,
