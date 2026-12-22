@@ -4,6 +4,8 @@
 #include "core/pack/PackRegistry.h"
 #include "core/util/AppPaths.h"
 #include "core/util/MSettings.h"
+#include "ecs/MEcs.h"
+#include "ecs/SystemRegistry.h"
 
 #include <algorithm>
 #include <cctype>
@@ -101,6 +103,18 @@ rigRendering::rigRendering() : IPack("rigRendering") {}
 
 rigRendering::~rigRendering() {
 	if (auto* eng = getEngine()) {
+		if (m_viewTargetMgr) {
+			m_viewTargetMgr->releaseAll(rig::rendering::gpuBackend(eng));
+		}
+		if (m_viewTextures) {
+			m_viewTextures->clear();
+		}
+		if (m_viewPasses) {
+			m_viewPasses->clear();
+		}
+		rig::rendering::registerViewTargetManager(eng, nullptr);
+		rig::rendering::registerViewPassRegistry(eng, nullptr);
+		rig::rendering::registerViewTextureRegistry(eng, nullptr);
 		{
 			std::lock_guard<std::mutex> lock(extraPathsMutex());
 			extraPathsByEngine().erase(eng);
@@ -111,6 +125,18 @@ rigRendering::~rigRendering() {
 
 void rigRendering::cleanup() {
 	if (auto* eng = getEngine()) {
+		if (m_viewTargetMgr) {
+			m_viewTargetMgr->releaseAll(rig::rendering::gpuBackend(eng));
+		}
+		if (m_viewTextures) {
+			m_viewTextures->clear();
+		}
+		if (m_viewPasses) {
+			m_viewPasses->clear();
+		}
+		rig::rendering::registerViewTargetManager(eng, nullptr);
+		rig::rendering::registerViewPassRegistry(eng, nullptr);
+		rig::rendering::registerViewTextureRegistry(eng, nullptr);
 		if (auto* settings = eng->getSettingsManager()) {
 			settings->unregisterPreferences("rigRendering.shaders");
 		}
@@ -158,20 +184,40 @@ void rigRendering::applyShaderPreferences() {
 }
 
 void rigRendering::setup() {
-	if (!getEngine()) {
+	auto* eng = getEngine();
+	if (!eng) {
 		return;
 	}
 	if (!m_shaderLibrary) {
 		m_shaderLibrary = std::make_unique<rig::rendering::ShaderLibrary>();
 	}
-	rig::rendering::registerShaderLibrary(getEngine(), m_shaderLibrary.get());
-	if (auto* settings = getEngine()->getSettingsManager()) {
+	if (!m_viewTextures) {
+		m_viewTextures = std::make_unique<rig::rendering::ViewTextureRegistry>();
+	}
+	if (!m_viewPasses) {
+		m_viewPasses = std::make_unique<rig::rendering::ViewPassRegistry>();
+	}
+	if (!m_viewTargetMgr) {
+		m_viewTargetMgr = std::make_unique<rig::rendering::ViewTargetManager>();
+	}
+	rig::rendering::registerShaderLibrary(eng, m_shaderLibrary.get());
+	rig::rendering::registerViewTextureRegistry(eng, m_viewTextures.get());
+	rig::rendering::registerViewPassRegistry(eng, m_viewPasses.get());
+	rig::rendering::registerViewTargetManager(eng, m_viewTargetMgr.get());
+	if (auto* ecs = eng->getECSManager()) {
+		ecs->registerSystem("SViewTargetPresent", SystemPhase::Draw, [this, eng](MEcs& e) {
+			if (m_viewTargetMgr && m_viewTextures && m_viewPasses) {
+				m_viewTargetMgr->presentAll(*eng, e, *m_viewTextures, *m_viewPasses);
+			}
+		});
+	}
+	if (auto* settings = eng->getSettingsManager()) {
 		settings->registerPreferences(
 			"rigRendering.shaders", "Shaders", &m_shaderPrefs,
 			[this]() { applyShaderPreferences(); }, "Rendering");
 	}
 	applyShaderPreferences();
-	spdlog::info("[rigRendering] setup (ShaderLibrary ready; backend from leaf packs)");
+	spdlog::info("[rigRendering] setup (ShaderLibrary + ViewTextureRegistry ready)");
 }
 
 } // namespace rigkit

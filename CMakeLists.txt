@@ -38,6 +38,12 @@ add_library(${PACK_NAME} STATIC
 	src/BlendCpu.cpp
 	src/BlendPass.h
 	src/BlendPass.cpp
+	src/ViewTextureRegistry.h
+	src/ViewTextureRegistry.cpp
+	src/ViewPassRegistry.h
+	src/ViewPassRegistry.cpp
+	src/SViewTargetPresent.h
+	src/SViewTargetPresent.cpp
 )
 target_link_libraries(${PACK_NAME} PUBLIC rigkit rigComponent)
 target_compile_definitions(${PACK_NAME} PUBLIC RIGKIT_HAS_RIGRENDERING=1)

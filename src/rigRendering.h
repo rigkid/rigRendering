@@ -2,7 +2,10 @@
 
 #include "core/pack/IPack.h"
 #include "ecs/PropertyReflection.h"
+#include "SViewTargetPresent.h"
 #include "ShaderLibrary.h"
+#include "ViewPassRegistry.h"
+#include "ViewTextureRegistry.h"
 
 #include <cstdint>
 #include <memory>
@@ -53,6 +56,9 @@ class rigRendering : public IPack {
 	void applyShaderPreferences();
 
 	std::unique_ptr<rig::rendering::ShaderLibrary> m_shaderLibrary;
+	std::unique_ptr<rig::rendering::ViewTextureRegistry> m_viewTextures;
+	std::unique_ptr<rig::rendering::ViewPassRegistry> m_viewPasses;
+	std::unique_ptr<rig::rendering::ViewTargetManager> m_viewTargetMgr;
 	ShaderPreferences m_shaderPrefs;
 	std::vector<std::string> m_appliedExtraPaths;
 };
