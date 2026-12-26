@@ -22,12 +22,31 @@ class RigKitEngine;
 namespace rigkit {
 namespace rendering {
 
+/**
+ * @brief Pixel rectangle inside a target.
+ * @details Row 0 is the first row of the target's memory (the same on every leaf, so a
+ * pass keeps its GL clip math). `w <= 0` or `h <= 0` means the whole target.
+ */
+struct PassRect {
+	int x = 0;
+	int y = 0;
+	int w = 0;
+	int h = 0;
+	bool whole() const { return w <= 0 || h <= 0; }
+};
+
 struct PassDesc {
 	ShaderSource shader;
 	ParamBuf params;
 	TextureHandle src{};	 ///< Bound as `uTex` when valid
 	TextureHandle overlay{}; ///< Optional `uOverlay`
 	TextureHandle mask{};	 ///< Optional `uMask`
+	/// Draw only inside this rect; `gl_FragCoord` stays the target pixel. Whole target by default.
+	PassRect viewport{};
+	/// Clear the whole target to `clearRgba` before drawing (a partial `viewport` then leaves
+	/// the clear colour around it).
+	bool clear = false;
+	float clearRgba[4] = {0.f, 0.f, 0.f, 0.f};
 };
 
 struct GeometryPassDesc {
